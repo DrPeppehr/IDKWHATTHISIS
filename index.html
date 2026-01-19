@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow - ADHD Focus Helper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">FocusFlow</h1>
+            <p class="tagline">One thing at a time. You've got this.</p>
+        </header>
+
+        <!-- Main Focus Area -->
+        <main class="main-content">
+            <!-- Current Task Display -->
+            <section class="focus-section" id="focusSection">
+                <div class="focus-card" id="focusCard">
+                    <span class="focus-label">RIGHT NOW, FOCUS ON:</span>
+                    <h2 class="current-task" id="currentTask">Add your first task below</h2>
+                    <div class="focus-actions">
+                        <button class="btn btn-done" id="doneBtn" title="Mark as done (Enter)">
+                            <span class="btn-icon">✓</span> Done!
+                        </button>
+                        <button class="btn btn-skip" id="skipBtn" title="Do this later (S)">
+                            Skip for now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Celebration Overlay -->
+                <div class="celebration" id="celebration">
+                    <div class="celebration-content">
+                        <span class="celebration-emoji">🎉</span>
+                        <span class="celebration-text">Great job!</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Add Section -->
+            <section class="quick-add-section">
+                <div class="quick-add-container">
+                    <input
+                        type="text"
+                        class="quick-add-input"
+                        id="quickAddInput"
+                        placeholder="What needs to be done? (Press Enter to add)"
+                        autocomplete="off"
+                    >
+                    <button class="btn btn-add" id="addBtn">Add</button>
+                </div>
+            </section>
+
+            <!-- Brain Dump Mode -->
+            <section class="brain-dump-section">
+                <button class="toggle-brain-dump" id="toggleBrainDump">
+                    <span class="toggle-icon">🧠</span> Brain Dump Mode
+                    <span class="toggle-hint">Get everything out of your head</span>
+                </button>
+                <div class="brain-dump-container" id="brainDumpContainer">
+                    <textarea
+                        class="brain-dump-textarea"
+                        id="brainDumpTextarea"
+                        placeholder="Dump everything here - one task per line. Don't worry about order or priority, just get it all out..."
+                        rows="6"
+                    ></textarea>
+                    <button class="btn btn-process" id="processDumpBtn">Add All Tasks</button>
+                </div>
+            </section>
+
+            <!-- Task Queue (Hidden by default) -->
+            <section class="queue-section">
+                <button class="toggle-queue" id="toggleQueue">
+                    <span id="queueCount">0</span> tasks waiting
+                    <span class="toggle-arrow" id="toggleArrow">▼</span>
+                </button>
+                <div class="queue-container" id="queueContainer">
+                    <ul class="task-list" id="taskList"></ul>
+                    <div class="queue-actions">
+                        <button class="btn btn-shuffle" id="shuffleBtn" title="Shuffle tasks">🔀 Shuffle</button>
+                        <button class="btn btn-clear" id="clearBtn" title="Clear all">🗑️ Clear All</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer with tips -->
+        <footer class="footer">
+            <div class="tips">
+                <p class="tip" id="tip">💡 Tip: Break big tasks into tiny steps. "Clean room" → "Pick up 5 things"</p>
+            </div>
+            <div class="shortcuts">
+                <span class="shortcut"><kbd>Enter</kbd> Complete task</span>
+                <span class="shortcut"><kbd>S</kbd> Skip task</span>
+                <span class="shortcut"><kbd>N</kbd> New task</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- All Done State -->
+    <div class="all-done-overlay" id="allDoneOverlay">
+        <div class="all-done-content">
+            <span class="all-done-emoji">🌟</span>
+            <h2>All Done!</h2>
+            <p>You crushed it! Take a break or add more tasks.</p>
+            <button class="btn btn-add-more" id="addMoreBtn">Add More Tasks</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
